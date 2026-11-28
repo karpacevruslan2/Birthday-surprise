@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10182f">
+<meta name="description" content="Маленьке особливе привітання з днем народження">
+<title>Маленьке диво ✨</title>
+<style>
+:root{--night:#10182f;--blue:#243b67;--gold:#f6d99a;--cream:#fff7e9;--pink:#f5cbd5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 0%,#354c7a 0%,#182541 38%,#0c1225 100%);overflow-x:hidden}
+button{font:inherit}
+.sky,.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff7d7;opacity:.7;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.35)}}
+.wrap{position:relative;z-index:1;width:min(100% - 32px,720px);margin:auto;padding:32px 0 48px}
+.topline{text-align:center;color:#d7e0f5;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+.hero{text-align:center;padding:11vh 0 7vh}
+.moon{width:112px;height:112px;margin:0 auto 28px;border-radius:50%;background:radial-gradient(circle at 32% 27%,#fff7d8,#f2dca5 40%,#c99d65 75%,#8b6a55);box-shadow:0 0 45px #f3dca555,0 0 110px #9bb6ff22;position:relative;animation:float 5s ease-in-out infinite}
+.moon:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 70% 70%,#997f6a33 0 9%,transparent 10%),radial-gradient(circle at 35% 65%,#997f6a22 0 13%,transparent 14%)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(2.5rem,10vw,4.8rem);line-height:1.05;margin:0;color:#fff5db}
+h1 span{display:block;color:var(--gold);font-style:italic}
+.lead{max-width:490px;margin:22px auto 0;line-height:1.75;color:#dce4f6;font-size:1rem}
+.btn{border:1px solid #f6d99a88;border-radius:999px;background:linear-gradient(135deg,#f7dfaa,#e8bf79);color:#202744;padding:14px 24px;font-weight:700;box-shadow:0 8px 28px #0003;cursor:pointer;transition:transform .2s,filter .2s}
+.btn:active{transform:scale(.97)}
+.hero .btn{margin-top:28px}
+.card{margin:22px auto 0;padding:clamp(22px,6vw,38px);border:1px solid #ffffff20;border-radius:26px;background:linear-gradient(145deg,#ffffff12,#ffffff06);box-shadow:0 20px 70px #0002;backdrop-filter:blur(10px)}
+.card h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.65rem,6vw,2.3rem);font-weight:500;text-align:center;color:var(--gold);margin:0 0 18px}
+.card p{line-height:1.85;color:#e8edf8;margin:12px 0}
+.ornament{text-align:center;color:var(--gold);letter-spacing:.5em;margin:20px 0}
+.memories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.memory{min-height:104px;border-radius:16px;padding:14px 8px;background:#ffffff0b;border:1px solid #ffffff16;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#e7eaf4;font-size:.82rem}
+.memory b{font-size:1.55rem;font-weight:400}
+.signature{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--gold)!important;text-align:right;font-size:1.2rem;margin-top:24px!important}
+.footer{text-align:center;color:#aebbd6;font-size:.78rem;line-height:1.6;padding:28px 10px 0}
+.hidden{display:none}
+.reveal{animation:rise .8s both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.final{margin-top:24px;text-align:center}
+.final .btn{margin-top:10px}
+#toast{min-height:1.5em;text-align:center;color:var(--gold);margin-top:12px}
+@media(max-width:420px){.wrap{width:min(100% - 22px,720px)}.hero{padding-top:8vh}.moon{width:92px;height:92px}.memories{gap:6px}.memory{font-size:.75rem;min-height:98px;padding:10px 5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+<main class="wrap">
+  <div class="topline">маленьке привітання · тільки для тебе</div>
+  <section class="hero">
+    <div class="moon" aria-hidden="true"></div>
+    <h1>Сьогодні твій <span>особливий день ✨</span></h1>
+    <p class="lead">Я підготував дещо маленьке, але щире. Тож влаштуйся зручніше — тут є кілька теплих слів саме для тебе.</p>
+    <button class="btn" id="openBtn">Відкрити привітання ↓</button>
+  </section>
+
+  <section class="card hidden" id="letter">
+    <h2>З днем народження! 🎂</h2>
+    <div class="ornament">✦ ✧ ✦</div>
+    <p>Бажаю тобі багато приводів усміхатися, людей поруч, з якими легко бути собою, і моментів, які хочеться згадувати ще довго.</p>
+    <p>Нехай задумане поступово здійснюється, кожен новий день приносить щось хороше, а навіть звичайні дрібниці іноді стають маленькими пригодами.</p>
+    <p>І ще — нехай у тебе завжди буде музика, під яку хочеться танцювати, настрій для нових вражень і впевненість у собі. Дякую за наші репетиції вальсу — сподіваюся, попереду ще буде багато веселих моментів і гарних спогадів 😊</p>
+    <div class="memories">
+      <div class="memory"><b>🌟</b><span>Більше щасливих моментів</span></div>
+      <div class="memory"><b>💐</b><span>Тепла й добрих людей</span></div>
+      <div class="memory"><b>💫</b><span>Мрій, що збуваються</span></div>
+    </div>
+    <p>Залишайся такою ж чудовою людиною, смійся частіше й нехай цей рік буде для тебе справді класним!</p>
+    <p class="signature">З найкращими побажаннями 💛</p>
+    <div class="final">
+      <button class="btn" id="wishBtn">Запустити трохи святкової магії ✨</button>
+      <div id="toast" aria-live="polite"></div>
+    </div>
+  </section>
+  <div class="footer">Зроблено з теплом, спеціально для твого дня 💛<br>Нехай сьогодні буде багато усмішок.</div>
+</main>
+<script>
+const sky=document.getElementById('sky');
+for(let i=0;i<90;i++){
+  const s=document.createElement('i');s.className='star';
+  s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
+  s.style.animationDelay=(Math.random()*4)+'s';s.style.animationDuration=(2+Math.random()*4)+'s';
+  s.style.opacity=(.2+Math.random()*.7).toFixed(2);sky.appendChild(s);
+}
+const letter=document.getElementById('letter');
+document.getElementById('openBtn').addEventListener('click',()=>{
+  letter.classList.remove('hidden');letter.classList.add('reveal');
+  letter.scrollIntoView({behavior:'smooth',block:'start'});
+  document.getElementById('openBtn').textContent='Привітання відкрито ✓';
+});
+function burst(){
+  const layer=document.getElementById('confetti');
+  const symbols=['✦','✧','♥','✿','✨'];
+  for(let i=0;i<48;i++){
+    const p=document.createElement('span');p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    p.style.position='absolute';p.style.left=Math.random()*100+'%';p.style.top='-24px';
+    p.style.color=['#f6d99a','#f5cbd5','#c9d9ff','#fff7e9'][Math.floor(Math.random()*4)];
+    p.style.fontSize=(14+Math.random()*18)+'px';p.style.transition='transform 2.5s ease-in,opacity 2.5s ease-in';
+    layer.appendChild(p);
+    requestAnimationFrame(()=>{p.style.transform=`translate(${(Math.random()-.5)*180}px, ${window.innerHeight+80}px) rotate(${Math.random()*500}deg)`;p.style.opacity='0'});
+    setTimeout(()=>p.remove(),2700);
+  }
+}
+document.getElementById('wishBtn').addEventListener('click',()=>{
+  burst();document.getElementById('toast').textContent='Нехай здійсниться щось хороше, про що ти давно мрієш 💫';
+});
+</script>
+</body>
+</html>
